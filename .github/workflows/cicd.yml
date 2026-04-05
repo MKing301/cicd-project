@@ -14,10 +14,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      # ✅ Linting
+      - name: Lint with flake8
         run: |
-          pip install -r requirements.txt
-          pip install pytest
+          flake8 .
 
-      - name: Run tests
-        run: pytest
+      # ✅ Formatting check (fails if not formatted)
+      - name: Check formatting with black
+        run: |
+          black --check .
+
+      # ✅ Run tests + coverage
+      - name: Run tests with coverage
+        run: |
+          coverage run -m pytest
+          coverage report
+
+      - name: Coverage threshold
+        run: |
+          coverage report --fail-under=80
